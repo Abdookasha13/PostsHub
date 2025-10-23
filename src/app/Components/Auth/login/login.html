@@ -1,0 +1,72 @@
+<div class="container">
+  <h2 class="text-center text-light mb-5 fw-bold">Login</h2>
+
+  <!-- ------------------alert---------------------------- -->
+  <app-alert [message]="alertMessage" [type]="alertType"></app-alert>
+
+  <!-- --------------------------loader-------------------------- -->
+  @if (isLoading){
+  <div
+    class="d-flex justify-content-center align-items-center position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"
+    style="z-index: 999"
+  >
+    <div>
+      <app-loader></app-loader>
+    </div>
+  </div>
+  }
+
+  <div class="row">
+    <form
+      #loginForm="ngForm"
+      (ngSubmit)="onLogin(loginForm)"
+      class="rounded-5 p-4 col-12 col-sm-10 col-md-8 col-lg-6 m-auto"
+      style="background-color: #1f2937"
+    >
+      <!---------------- Email -------------->
+      <div class="mb-3">
+        <label class="form-label text-light">Email</label>
+        <input
+          type="email"
+          name="email"
+          class="form-control shadow-none"
+          style="outline: none !important"
+          [(ngModel)]="loginData.email"
+          #email="ngModel"
+          required
+          placeholder="Enter your email"
+        />
+        @if (email.invalid && email.touched) {
+        <div class="text-danger">Email is required</div>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3">
+        <label class="form-label text-light">Password</label>
+        <input
+          type="password"
+          name="password"
+          class="form-control shadow-none"
+          style="outline: none !important"
+          [(ngModel)]="loginData.password"
+          #password="ngModel"
+          required
+          placeholder="Enter your password"
+        />
+        @if (password.invalid && password.touched) {
+        <div class="text-danger">Password is required</div>
+        }
+      </div>
+
+      <!------------ Submit ---------------->
+      <button
+        type="submit"
+        class="btn btn-light w-25 d-block mt-4 mx-auto"
+        [disabled]="loginForm.invalid"
+      >
+        Login
+      </button>
+    </form>
+  </div>
+</div>

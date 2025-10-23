@@ -1,0 +1,48 @@
+/* Modal */
+.modal-content {
+  border-radius: 12px;
+  padding-top: 5px;
+}
+
+textarea {
+  font-size: 15px;
+  resize: none !important;
+  outline: none;
+}
+
+textarea:focus {
+  box-shadow: none !important;
+}
+
+/* Profile image inside modal */
+.modal-body img {
+  border-radius: 8px;
+}
+
+/* Buttons */
+.btn-light {
+  border: none;
+  font-weight: 500;
+}
+
+.btn-light:hover {
+  background-color: #f3f3f3;
+}
+
+/* Preview Area */
+.preview img {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+/* Hide input default outline */
+button:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Photo & Video Buttons */
+.btn {
+  cursor: pointer;
+  transition: 0.2s;
+}

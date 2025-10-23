@@ -1,0 +1,10 @@
+@if (show) {
+<div class="toast-container">
+  <div class="card border-0" [ngClass]="'bg-' + type">
+    <div class="d-flex justify-content-between align-items-center">
+      <div class="text-white">{{ message }}</div>
+      <button type="button" class="btn-close btn-close-white ms-2" (click)="close()"></button>
+    </div>
+  </div>
+</div>
+}

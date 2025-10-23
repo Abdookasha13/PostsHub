@@ -1,0 +1,144 @@
+<div class="container">
+  <h2 class="text-center mb-5 text-light fw-bold">Register</h2>
+
+  <!-- --------------------------alert------------------------- -->
+  <app-alert [message]="alertMessage" [type]="alertType"></app-alert>
+
+  <!-- --------------------------loader-------------------------- -->
+  @if (isLoading){
+  <div
+    class="d-flex justify-content-center align-items-center position-fixed top-0 start-0 w-100 h-100 bg-dark bg-opacity-50"
+    style="z-index: 999"
+  >
+    <div>
+      <app-loader></app-loader>
+    </div>
+  </div>
+  }
+  <div class="row">
+    <form
+      #registerForm="ngForm"
+      (ngSubmit)="onRegister(registerForm)"
+      class="rounded-5 p-4 col-12 col-md-10 col-xl-8 m-auto"
+      style="background-color: #1f2937"
+    >
+      <!--------------image ------------->
+      <div class="mb-3 text-center">
+        <img
+          [src]="
+            previewImage ||
+            'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDSKFWuI8gYjCQYtUg1T0DeaGDsPHuwiNVpg&s'
+          "
+          alt="Profile"
+          class="rounded-circle border mb-2"
+          width="100"
+          height="100"
+        />
+        <input type="file" class="form-control" (change)="onFileSelected($event)" />
+      </div>
+
+      <div class="mb-3 row g-3 d-flex align-items-center justify-content-between">
+        <!------------------ Full Name ----------------->
+        <div class="col-12 col-lg-6">
+          <label class="form-label text-light">Full Name</label>
+          <input
+            type="text"
+            name="name"
+            class="form-control shadow-none"
+            style="outline: none !important"
+            [(ngModel)]="user.name"
+            #name="ngModel"
+            required
+            placeholder="Enter your name"
+          />
+          @if (name.invalid && name.touched) {
+          <div class="text-danger">Name is required</div>
+          }
+        </div>
+        <!----------------------- Email --------------------------->
+        <div class="col-12 col-lg-6">
+          <label class="form-label text-light">Email</label>
+          <input
+            type="email"
+            name="email"
+            class="form-control shadow-none"
+            style="outline: none !important"
+            [(ngModel)]="user.email"
+            #email="ngModel"
+            required
+            email
+            placeholder="Enter your email"
+          />
+          @if (email.invalid && email.touched) {
+          <div class="text-danger">Valid email is required</div>
+          }
+        </div>
+      </div>
+
+      <!------------------------ Title -------------------------->
+      <div class="mb-3">
+        <label class="form-label text-light">Title</label>
+        <input
+          type="text"
+          name="title"
+          class="form-control shadow-none"
+          style="outline: none !important"
+          [(ngModel)]="user.title"
+          #title="ngModel"
+          required
+          placeholder="Enter your title"
+        />
+        @if (title.invalid && title.touched) {
+        <div class="text-danger">Title is required</div>
+        }
+      </div>
+
+      <div class="mb-3 row g-3 d-flex align-items-center justify-content-between">
+        <!--------------------------- Password ------------------------>
+        <div class="col-12 col-lg-6">
+          <label class="form-label text-light">Password</label>
+          <input
+            type="password"
+            name="password"
+            class="form-control shadow-none"
+            style="outline: none !important"
+            [(ngModel)]="user.password"
+            #password="ngModel"
+            required
+            minlength="6"
+            placeholder="Enter password"
+          />
+          @if (password.invalid && password.touched) {
+          <div class="text-danger">Password must be at least 6 characters</div>
+          }
+        </div>
+        <!------------------------ Confirm Password ------------------------>
+        <div class="col-12 col-lg-6">
+          <label class="form-label text-light">Confirm Password</label>
+          <input
+            type="password"
+            name="confirmPassword"
+            class="form-control shadow-none"
+            style="outline: none !important"
+            [(ngModel)]="user.confirmPassword"
+            #confirmPassword="ngModel"
+            required
+            placeholder="Confirm password"
+          />
+          @if (confirmPassword.touched && user.password !== user.confirmPassword) {
+          <div class="text-danger">Passwords do not match</div>
+          }
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="btn btn-light w-25 d-block mx-auto mt-4"
+        [disabled]="registerForm.invalid"
+      >
+        Register
+      </button>
+    </form>
+  </div>
+</div>

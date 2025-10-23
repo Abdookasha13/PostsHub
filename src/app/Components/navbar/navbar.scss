@@ -1,0 +1,71 @@
+.logo-white {
+  filter: brightness(0) invert(1);
+}
+
+.svg {
+  width: 20px;
+  height: 20px;
+}
+
+.path {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+// -------------user-info------------------
+.user-info {
+  background-color: #1f2937;
+  position: absolute;
+  top: 60px;
+  right: 0;
+  width: 250px;
+  height: 0;
+  overflow: hidden;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  transition: height 0.5s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 0 15px;
+  color: white;
+}
+
+.user-info.active {
+  height: 300px;
+}
+
+// ------------------links-----------------
+.links {
+  background-color: #1f2937;
+  position: absolute;
+  top: 70px;
+  right: 0;
+  width: 250px;
+  transform: translateX(100%);
+  border-radius: 20px;
+  transition: 0.5s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+}
+
+.links.active {
+  transform: translateX(-20px);
+}
+
+.links span {
+  padding: 20px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #fff;
+}
+
+.links span:hover {
+  background-color: #7cdacc;
+  color: #1f2937;
+}
